@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CampusConnect
 
-## Getting Started
+CampusConnect is a premium product showcase for an intelligent campus operating system. The site introduces the platform, its 13 modules, and the Drishti command center through an interactive campus visualization, product previews, and scroll-based motion.
 
-First, run the development server:
+> This repository contains the marketing and product showcase website. The CampusConnect application itself is hosted separately.
+
+## Features
+
+- Responsive landing page with floating desktop navigation and an animated mobile menu
+- Campus ecosystem overview and selectable digital-twin hotspots
+- Product showcases for all 13 CampusConnect modules
+- Interactive Drishti dashboard and simulated product preview
+- Scroll-triggered section reveals, hover interactions, and reduced-motion support
+- SEO metadata, Open Graph metadata, favicon, and sitemap
+- Centralized external application URL configuration
+
+All interface examples and operational figures shown on the site are illustrative demo content; they are not live campus data or performance claims.
+
+## Tech stack
+
+- Next.js App Router, React, and TypeScript
+- Tailwind CSS 4
+- CSS animations and the Intersection Observer API
+- Framer Motion, GSAP, Lenis, Lucide React, and Recharts are available as project dependencies for interface development
+
+## Requirements
+
+- Node.js 20 or newer
+- npm
+
+## Getting started
+
+Install dependencies and run the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set `appUrl` in [`src/config/site.ts`](src/config/site.ts) to the URL of the separately deployed CampusConnect application:
 
-## Learn More
+```ts
+export const siteConfig = {
+  name: "CampusConnect",
+  appUrl: "https://your-deployed-app.example",
+  description: "The Intelligent Campus Operating System",
+};
+```
 
-To learn more about Next.js, take a look at the following resources:
+The Launch App and Launch CampusConnect links use this configuration. Replace the placeholder before deployment.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Available scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+public/
+  favicon.svg
+src/
+  app/
+    globals.css       # Design system, responsive layout, and animations
+    layout.tsx        # Root layout and SEO metadata
+    page.tsx          # Landing page and interactive product experiences
+    sitemap.ts        # Sitemap route
+  config/
+    site.ts           # Brand and deployed application URL
+  data/
+    modules.ts        # Typed content for the 13 product modules
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Deploy as a standard Next.js application. Configure the deployed application URL in `src/config/site.ts`, then build with:
+
+```bash
+npm run build
+npm run start
+```
+
+See the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for hosting options.
