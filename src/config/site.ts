@@ -1,5 +1,5 @@
 export const siteConfig = {
   name: "CampusConnect",
-  appUrl: "REPLACE_WITH_DEPLOYED_APP_URL",
+  appUrl: "https://samart-i01s.onrender.com",
   description: "The Intelligent Campus Operating System",
 };
